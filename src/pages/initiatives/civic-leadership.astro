@@ -3,6 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import SimulationsModal from '../../components/SimulationsModal.astro';
 import WorkshopModal from '../../components/WorkshopModal.astro';
 import PartnershipModal from '../../components/PartnershipModal.astro';
+import FellowshipsModal from '../../components/FellowshipsModal.astro';
 
 // Simulations data for the new SimulationsModal component
 const simulationsData = {
@@ -13,7 +14,6 @@ const simulationsData = {
     'The CGCS is eager to work with Students, Staff, and Faculty to run existing simulations or to develop and run new simulations tailored to specific educational desires and needs. If interested, click the "Propose a Simulation" banner.',
     'Each simulation is based on a scenario with roles developed for students to "play" in order to develop and practice leadership skills in a manner designed to provide specific, detailed feedback.',
     'The CGCS offers Skill Building Workshops lasting two hours in length in advance of simulations to teach specific skill sets participants can apply during the simulation. Participation is optional and open regardless of whether scheduled to participate in a simulation or not.',
-    'The CGCS is in the process of developing a Civic Leadership Badge and eventually a micro-credential. Stay tuned for details.',
   ],
   stats: [
     {
@@ -117,7 +117,53 @@ const cardItems = [
     description: 'Enabling Initiatives that Serve the Community',
     image: '/images/2025/05/pexels-sora-shimazaki-5668430-scaled-e1756419707638.jpg',
   },
+  {
+    id: 'fellowships-modal',
+    title: 'Civic Fellowships',
+    description: 'Bringing Civic Life to Campus',
+    image: '/images/civic-fellowships-card.jpg',
+  },
 ];
+
+// Civic Fellowships data for the FellowshipsModal component
+const fellowshipsData = {
+  id: 'fellowships-modal',
+  title: 'Civic Fellowships',
+  brief: 'Bringing civic life to campus',
+  description: 'The Center for Government and Civic Service is developing Civic Leadership programs that enable students to develop leadership skills and attributes that will promote academic and career success, as well as enable enhanced participation in civic life.',
+  banner: {
+    src: '/images/civic-fellowships-banner.jpg',
+    alt: 'Civic Fellowships: ACC students reading and writing around a table',
+  },
+  fellowships: [
+    {
+      name: 'Civic Cornerstone Fellowship',
+      status: 'Launching in Spring 2027',
+      paragraphs: [
+        "The University of Virginia's (UVA) Karsh Institute of Democracy developed its Civic Cornerstone Fellowship to teach and practice the art of constructive disagreement. Participants engage in a program of training and discussions on controversial issues that they have identified. Fellows leave with skills in active listening, leadership and constructive exchange that carry into school, work and community life.",
+        'Through this partnership, the Karsh Institute provides CGCS with its curriculum, facilitator training and implementation support, and ACC fellows join a growing national network of students committed to strengthening their democratic engagement. Participants earn a certificate issued by UVA and the CGCS.',
+      ],
+      teachingsTitle: 'What the Fellowship Teaches',
+      teachings: [
+        { title: 'Structured dialogue', text: 'Facilitated conversations across ideological lines that explore the experiences and values behind each view.' },
+        { title: 'Engaging disagreement', text: 'Understanding where disagreements come from, instead of rushing to easy agreement and common ground.' },
+        { title: 'Self-regulation and reflection', text: 'Practices that help students regulate emotions to stay present and open during hard conversations.' },
+        { title: 'Knowledge and context', text: 'Grounding in the American political landscape and the forces driving polarization.' },
+      ],
+      quote: {
+        text: 'The Civic Cornerstone Fellowship will allow me to be a part of democratic discussions that will further my understanding of political views, personal interests behind ideology, and conveying nuanced thought. As a student, these skills will strengthen my voice and give me the tools to be a successful leader.',
+        author: 'Ella Luce, ACC Honors student and incoming fellow',
+      },
+    },
+    {
+      name: 'Civic Leadership Fellowship',
+      status: 'Planning: launch cohort Fall 2027',
+      paragraphs: [
+        'Under this fellowship, students will receive training in multiple facets of leadership, including strategic planning, team building, project management, and strategic community outreach. The program will involve a cohort of 10 students who will conceptualize, design, and implement public service projects with CGCS support and under CGCS guidance. Participants will be able to take these skills with them in all their future pursuits while increasing their confidence to contribute to their communities.',
+      ],
+    },
+  ],
+};
 
 // Workshop data for the WorkshopModal component
 const workshopData = {
@@ -128,7 +174,6 @@ const workshopData = {
     'The CGCS is eager to work with Students, Staff, and Faculty to run existing workshops or to develop and run new workshops tailored to specific educational desires and needs. If interested, click the "Propose a Collaboration" button.',
     'Workshops are designed to support simulations by teaching and training skills so that they may be further developed in the more rigorous environment of a simulation. One does not have to participate in simulations to participate in workshops.',
     'The CGCS is willing to conduct workshops at each of ACC\'s campuses.',
-    'The CGCS is in the process of developing a Civic Leadership Badge and eventually a micro-credential. Stay tuned for details.',
   ],
   workshops: [
     {
@@ -278,7 +323,7 @@ const partnershipData = {
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <h2 class="text-3xl font-bold text-text-dark text-center mb-12">Our Programs</h2>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
         {cardItems.map((item) => (
           <button data-modal={item.id} class="group text-left w-full">
             <div class="relative rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-shadow h-full">
@@ -342,51 +387,6 @@ const partnershipData = {
     </div>
   </section>
 
-  <!-- Badges Section -->
-  <section class="py-20 bg-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <h2 class="text-4xl font-bold text-text-dark mb-12">Badges</h2>
-
-      <!-- Technology & Civic Leadership Badge - Main Badge -->
-      <div class="main-badge-section">
-        <div class="main-badge-image">
-          <a href="https://app.suitable.co/institution/887/activities/470291" target="_blank" rel="noopener noreferrer">
-            <img
-              src="/images/technology-civic-leadership-badge.png"
-              alt="ACC Technology & Civic Leadership Badge"
-              width="280"
-              height="280"
-              class="w-full max-w-[280px] object-contain hover:scale-105 transition-transform"
-            />
-          </a>
-        </div>
-        <div class="main-badge-content">
-          <h3 class="main-badge-title">TECHNOLOGY & CIVIC LEADERSHIP BADGE</h3>
-          <p class="main-badge-text">
-            Earn a Technology & Civic Leadership badge by attending three qualifying events and completing a short reflection in <a href="https://app.suitable.co/login" target="_blank" rel="noopener noreferrer" class="text-link">Suitable</a>. Be sure to check in with the CGCS! We are working to create more badging opportunities.
-          </p>
-        </div>
-      </div>
-
-      <!-- Mini Milestone Badges -->
-      <div class="milestone-section">
-        <p class="milestone-label">Qualifying Event Badges</p>
-        <p class="milestone-hint">Attend any 3 events from the options below to earn the Technology & Civic Leadership Badge</p>
-        <div class="milestone-badges">
-          <a href="https://austin-ai.org/events/" target="_blank" rel="noopener noreferrer" class="milestone-card group">
-            <img src="/images/2025/12/aaiaBrandedBadge.png" alt="Austin AI Alliance" loading="lazy" decoding="async" width="180" height="180" class="w-full aspect-square object-contain p-3 group-hover:scale-105 transition-transform duration-300" />
-          </a>
-          <a href="https://www.austinforum.org/events" target="_blank" rel="noopener noreferrer" class="milestone-card group">
-            <img src="/images/2025/12/aftsBrandedBadge.png" alt="Austin on Technology & Society" loading="lazy" decoding="async" width="180" height="180" class="w-full aspect-square object-contain p-3 group-hover:scale-105 transition-transform duration-300" />
-          </a>
-          <a href="https://www.meetup.com/austin-langchain-ai-group/" target="_blank" rel="noopener noreferrer" class="milestone-card group">
-            <img src="/images/2025/12/langchainBrandedBadge.png" alt="Austin LangChain AIMUG" loading="lazy" decoding="async" width="180" height="180" class="w-full aspect-square object-contain p-3 group-hover:scale-105 transition-transform duration-300" />
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- Collaboration CTA -->
   <section class="py-20 bg-gray-50">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
@@ -442,6 +442,16 @@ const partnershipData = {
     link={partnershipData.link}
   />
 
+  <!-- Civic Fellowships Modal (custom component) -->
+  <FellowshipsModal
+    id={fellowshipsData.id}
+    title={fellowshipsData.title}
+    brief={fellowshipsData.brief}
+    description={fellowshipsData.description}
+    banner={fellowshipsData.banner}
+    fellowships={fellowshipsData.fellowships}
+  />
+
   <script>
     // Animated close function for modals
     function closeWithAnimation(modal: HTMLDialogElement) {
@@ -453,7 +463,7 @@ const partnershipData = {
     }
 
     // Custom modals that handle their own close
-    const customModals = ['simulations-modal', 'workshop-modal', 'partnership-modal'];
+    const customModals = ['simulations-modal', 'workshop-modal', 'partnership-modal', 'fellowships-modal'];
 
     // Open modal on button click
     document.querySelectorAll('[data-modal]').forEach((btn) => {
@@ -486,101 +496,4 @@ const partnershipData = {
     });
   </script>
 
-  <style>
-    .main-badge-section {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 2rem;
-      margin-bottom: 4rem;
-      text-align: center;
-    }
-
-    @media (min-width: 768px) {
-      .main-badge-section {
-        flex-direction: row;
-        align-items: flex-start;
-        text-align: left;
-      }
-    }
-
-    .main-badge-image {
-      flex-shrink: 0;
-    }
-
-    .main-badge-content {
-      max-width: 600px;
-    }
-
-    .main-badge-title {
-      font-size: 1.75rem;
-      font-weight: 700;
-      color: #1e3a5f;
-      margin-bottom: 1rem;
-      text-transform: uppercase;
-      letter-spacing: 0.025em;
-    }
-
-    .main-badge-text {
-      color: #1e3a5f;
-      font-size: 1.125rem;
-      line-height: 1.8;
-    }
-
-    .milestone-section {
-      border-top: 1px solid #e5e7eb;
-      padding-top: 2.5rem;
-    }
-
-    .milestone-label {
-      font-size: 0.875rem;
-      font-weight: 600;
-      color: #6b7280;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      margin-bottom: 0.5rem;
-    }
-
-    .milestone-hint {
-      color: #6b7280;
-      font-size: 0.95rem;
-      margin-bottom: 1.5rem;
-    }
-
-    .milestone-badges {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1rem;
-      max-width: 540px;
-    }
-
-    @media (max-width: 640px) {
-      .milestone-badges {
-        grid-template-columns: repeat(3, 1fr);
-        gap: 0.75rem;
-      }
-    }
-
-    .milestone-card {
-      display: block;
-      border: 2px solid #1e3a5f;
-      border-radius: 0.75rem;
-      background: white;
-      transition: all 0.3s ease;
-    }
-
-    .milestone-card:hover {
-      box-shadow: 0 4px 16px rgba(30, 58, 95, 0.15);
-    }
-
-    .text-link {
-      color: #00A651;
-      text-decoration: none;
-      transition: color 0.2s ease;
-    }
-
-    .text-link:hover {
-      color: #1e3a5f;
-    }
-  </style>
 </BaseLayout>

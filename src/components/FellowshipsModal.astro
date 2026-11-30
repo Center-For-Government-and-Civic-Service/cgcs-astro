@@ -1,0 +1,316 @@
+---
+interface Teaching {
+  title: string;
+  text: string;
+}
+
+interface Fellowship {
+  name: string;
+  status: string;
+  paragraphs: string[];
+  teachingsTitle?: string;
+  teachings?: Teaching[];
+  quote?: { text: string; author: string };
+}
+
+interface Props {
+  id: string;
+  title: string;
+  brief: string;
+  description: string;
+  banner: { src: string; alt: string };
+  fellowships: Fellowship[];
+}
+
+const { id, title, brief, description, banner, fellowships } = Astro.props;
+---
+
+<dialog id={id} class="fellowships-modal">
+  <div class="modal-content">
+    <button class="modal-close" aria-label="Close modal">&times;</button>
+
+    <div class="modal-body">
+      <img class="banner" src={banner.src} alt={banner.alt} loading="lazy" />
+
+      <h2 class="modal-title">{title}</h2>
+      <p class="modal-brief">{brief}</p>
+      <p class="modal-description">{description}</p>
+
+      {fellowships.map((f) => (
+        <section class="fellowship">
+          <div class="fellowship-header">
+            <h3 class="fellowship-name">{f.name}</h3>
+            <span class="status-pill">{f.status}</span>
+          </div>
+
+          {f.paragraphs.map((p) => <p class="fellowship-text">{p}</p>)}
+
+          {f.teachings && (
+            <>
+              <h4 class="teachings-title">{f.teachingsTitle}</h4>
+              <ul class="teachings">
+                {f.teachings.map((t) => (
+                  <li><strong>{t.title}:</strong> {t.text}</li>
+                ))}
+              </ul>
+            </>
+          )}
+
+          {f.quote && (
+            <div class="callout-box">
+              <p>&ldquo;{f.quote.text}&rdquo;</p>
+              <p class="quote-author">&mdash; {f.quote.author}</p>
+            </div>
+          )}
+        </section>
+      ))}
+    </div>
+  </div>
+</dialog>
+
+<style>
+  .fellowships-modal {
+    padding: 0;
+    border: none;
+    border-radius: 0;
+    width: 100vw;
+    max-width: 100vw;
+    height: 100vh;
+    max-height: 100vh;
+    overflow: hidden;
+    box-shadow: none;
+    margin: 0;
+    background: white;
+  }
+
+  .fellowships-modal::backdrop {
+    background: rgba(0, 0, 0, 0.7);
+    animation: backdropFadeIn 0.2s ease-out forwards;
+  }
+
+  .fellowships-modal[open] {
+    animation: modalFadeIn 0.2s ease-out forwards;
+  }
+
+  .fellowships-modal.closing {
+    animation: modalFadeOut 0.15s ease-in forwards;
+  }
+
+  .fellowships-modal.closing::backdrop {
+    animation: backdropFadeOut 0.15s ease-in forwards;
+  }
+
+  @keyframes modalFadeIn {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  @keyframes modalFadeOut {
+    from { opacity: 1; transform: scale(1); }
+    to { opacity: 0; transform: scale(0.95); }
+  }
+
+  @keyframes backdropFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes backdropFadeOut {
+    from { opacity: 1; }
+    to { opacity: 0; }
+  }
+
+  .modal-content {
+    position: relative;
+    height: 100vh;
+    max-height: 100vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .modal-content::-webkit-scrollbar {
+    display: none;
+  }
+
+  .modal-close {
+    position: fixed;
+    top: 1rem;
+    right: 1rem;
+    width: 3.5rem;
+    height: 3.5rem;
+    border: none;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 50%;
+    font-size: 2rem;
+    font-weight: 300;
+    cursor: pointer;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s, transform 0.2s;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.2);
+  }
+
+  .modal-close:hover {
+    background: white;
+    transform: scale(1.1);
+  }
+
+  .modal-body {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 2rem 2rem 4rem;
+  }
+
+  .banner {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: 0.75rem;
+    margin-bottom: 2rem;
+  }
+
+  .modal-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #1f2937;
+    margin-bottom: 0.25rem;
+  }
+
+  .modal-brief {
+    color: #00A651;
+    font-weight: 600;
+    font-size: 1.15rem;
+    margin-bottom: 1rem;
+  }
+
+  .modal-description {
+    color: #4b5563;
+    line-height: 1.8;
+    margin-bottom: 2.5rem;
+    font-size: 1.05rem;
+  }
+
+  .fellowship {
+    border-top: 1px solid #e5e7eb;
+    padding-top: 2rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .fellowship-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+  }
+
+  .fellowship-name {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: #1f2937;
+  }
+
+  .status-pill {
+    display: inline-block;
+    background: #ecfdf5;
+    color: #047857;
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 0.3rem 0.85rem;
+    border-radius: 9999px;
+  }
+
+  .fellowship-text {
+    color: #4b5563;
+    line-height: 1.8;
+    margin-bottom: 1rem;
+    font-size: 1.05rem;
+  }
+
+  .teachings-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #1f2937;
+    margin: 1.5rem 0 0.75rem;
+  }
+
+  .teachings {
+    list-style: disc;
+    padding-left: 1.25rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .teachings li {
+    color: #4b5563;
+    line-height: 1.7;
+    margin-bottom: 0.5rem;
+  }
+
+  .teachings strong {
+    color: #1f2937;
+    font-weight: 600;
+  }
+
+  .callout-box {
+    background: #fef3c7;
+    border-left: 4px solid #f59e0b;
+    padding: 1.25rem 1.5rem;
+    border-radius: 0 0.5rem 0.5rem 0;
+  }
+
+  .callout-box p {
+    color: #92400e;
+    font-style: italic;
+    line-height: 1.7;
+    margin: 0;
+  }
+
+  .callout-box .quote-author {
+    font-style: normal;
+    font-weight: 600;
+    margin-top: 0.5rem;
+  }
+
+  @media (max-width: 768px) {
+    .modal-body {
+      padding: 1.5rem 1.5rem 3rem;
+    }
+
+    .modal-title {
+      font-size: 1.75rem;
+    }
+
+    .fellowship-name {
+      font-size: 1.4rem;
+    }
+  }
+</style>
+
+<script define:vars={{ id }}>
+  document.addEventListener('DOMContentLoaded', () => {
+    const modal = document.getElementById(id);
+    if (!modal) return;
+
+    const closeButton = modal.querySelector('.modal-close');
+
+    function closeWithAnimation() {
+      modal.classList.add('closing');
+      modal.addEventListener('animationend', () => {
+        modal.classList.remove('closing');
+        modal.close();
+      }, { once: true });
+    }
+
+    closeButton?.addEventListener('click', closeWithAnimation);
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) {
+        closeWithAnimation();
+      }
+    });
+  });
+</script>

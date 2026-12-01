@@ -4,6 +4,7 @@
 // label and headline (`art`). The button is a link (`href`) or opens a page
 // dialog (`modal`, the dialog id; the page's [data-modal] handler opens it).
 interface Props {
+  id?: string;
   eyebrow: string;
   title: string;
   image?: { src: string; alt: string };
@@ -11,12 +12,12 @@ interface Props {
   cta: { text: string; href?: string; modal?: string };
 }
 
-const { eyebrow, title, image, art, cta } = Astro.props;
+const { id, eyebrow, title, image, art, cta } = Astro.props;
 const ctaClass =
   'inline-flex items-center gap-2 px-6 py-3 bg-primary text-white font-semibold rounded-full hover:bg-primary/90 transition-colors duration-200';
 ---
 
-<section class="pb-20 bg-gray-50">
+<section id={id} class="pb-20 bg-gray-50 scroll-mt-36">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="rounded-2xl overflow-hidden shadow-lg bg-white grid grid-cols-1 md:grid-cols-2">
       {image ? (

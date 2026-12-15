@@ -223,13 +223,13 @@ const simulationsData = {
 
   <!-- Events: CGCS-run first, partner events second -->
   {eventSections.map((section) => (
-    <section id={section.id} class:list={['py-20', section.tone === 'muted' ? 'bg-gray-50' : 'bg-white']}>
+    <section id={section.id} class:list={[section.key === 'cgcs' ? 'pt-12 pb-16' : 'py-20', section.tone === 'muted' ? 'bg-gray-50' : 'bg-white']}>
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 class="section-heading text-center mb-3">{section.heading}</h2>
-        <p class="text-text-light text-center max-w-2xl mx-auto mb-12">{section.blurb}</p>
+        <h2 class:list={['section-heading text-center', section.key === 'cgcs' ? 'text-4xl md:text-5xl mb-4' : 'mb-3']}>{section.heading}</h2>
+        <p class:list={['text-text-light text-center max-w-2xl mx-auto', section.key === 'cgcs' ? 'mb-10' : 'mb-12']}>{section.blurb}</p>
 
         {section.key === 'cgcs' && (
-          <p class="text-text-dark font-bold tracking-wide uppercase text-center text-xl md:text-2xl -mt-6 mb-6">Coming Up Spring 2027</p>
+          <p class="text-text-dark font-bold tracking-wide uppercase text-center text-xl md:text-2xl mb-6">Coming Up Spring 2027</p>
         )}
         {section.key === 'cgcs' && (
           <div class:list={['grid grid-cols-1 lg:grid-cols-3 gap-8', section.events.length > 0 && 'mb-12']}>

@@ -889,6 +889,23 @@ export const allEvents: EventItem[] = [
     isoDate: '2027-10-04',
     category: 'interest',
   },
+  // SAMPLE EVENTS (preview only, not real) - remove before pushing to main
+  {
+    title: 'Sample Event: Civic Leadership Kickoff',
+    date: 'January 7, 2027',
+    time: '10:00 am - 12:00 pm',
+    image: '/images/logos/logo-color.png',
+    isoDate: '2027-01-07',
+    category: 'cgcs',
+  },
+  {
+    title: 'Sample Event: Spring Community Dialogue',
+    date: 'April 8, 2027',
+    time: '5:30 pm - 7:30 pm',
+    image: '/images/logos/logo-color.png',
+    isoDate: '2027-04-08',
+    category: 'cgcs',
+  },
 ];
 
 const now = new Date();

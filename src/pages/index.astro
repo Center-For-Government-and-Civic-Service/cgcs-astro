@@ -231,50 +231,46 @@ const simulationsData = {
         {section.key === 'cgcs' && (
           <div class:list={['grid grid-cols-1 lg:grid-cols-3 gap-8', section.events.length > 0 && 'mb-12']}>
         <!-- GAPS -->
-        <div class="relative rounded-2xl overflow-hidden shadow-lg bg-[#1e3a5f] text-white flex flex-col lg:col-span-2">
+        <div class="relative rounded-2xl overflow-hidden shadow-lg bg-[#1e3a5f] text-white flex flex-col">
           <div class="absolute inset-0 bg-gradient-to-br from-[#1e3a5f] via-[#1e3a5f] to-primary/30"></div>
           <div class="relative p-8 md:p-10 flex flex-col flex-1">
-            <p class="text-primary font-semibold tracking-wide uppercase text-sm mb-3">Now Recruiting &middot; Spring 2027 Cohort</p>
-            <h3 class="text-2xl md:text-3xl font-bold mb-1">GAPS</h3>
-            <p class="text-white/80 font-medium mb-4">Generative AI for Public Service</p>
-            <p class="text-gray-300 mb-8">
-              One semester. One client. Student teams design, build, and deploy an AI tool for a
-              public institution, in partnership with The Public Service Desk.
+            <p class="text-primary font-semibold tracking-wide uppercase text-sm mb-3">Generative AI for Public Service</p>
+            <h3 class="text-2xl md:text-3xl font-bold mb-4">GAPS</h3>
+            <p class="text-gray-300 flex-1 mb-8">
+              One semester at ACC. Student teams design, build, and deploy an AI tool for a public
+              institution &mdash; working with a real partner on a real problem.
             </p>
-            <dl class="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-8 flex-1">
-              <div>
-                <dt class="text-primary font-semibold uppercase text-xs tracking-wide mb-1">Who Can Apply</dt>
-                <dd class="text-gray-200 text-sm">Any ACC student, any major. No tech or AI experience needed.</dd>
-              </div>
-              <div>
-                <dt class="text-primary font-semibold uppercase text-xs tracking-wide mb-1">4 Roles</dt>
-                <dd class="text-gray-200 text-sm">Developers, Designers, Researchers, and Product Managers</dd>
-              </div>
-              <div>
-                <dt class="text-primary font-semibold uppercase text-xs tracking-wide mb-1">Commitment</dt>
-                <dd class="text-gray-200 text-sm">16 weeks, about 20 hours a week plus Saturday training at Rio Grande</dd>
-              </div>
-            </dl>
-            <div class="flex flex-wrap gap-4">
-              <a
-                href="https://app.joinhandshake.com/public/jobs/11922819?utm_source=web&amp;utm_campaign=job_share&amp;utm_medium=copy_link&amp;utm_content=emp-copy_link-job_page"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-white text-[#1e3a5f] font-semibold hover:bg-gray-100 transition-colors"
-              >
-                Apply on Handshake
-              </a>
-              <a
-                href="/gaps"
-                class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full border-2 border-white text-white font-semibold hover:bg-white hover:text-[#1e3a5f] transition-colors"
-              >
-                Explore GAPS
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
-                </svg>
-              </a>
-            </div>
-            <p class="text-gray-400 text-xs mt-3">Sign in to Handshake with your ACC email to apply.</p>
+            <a
+              href="/gaps"
+              class="inline-flex items-center justify-center gap-2 self-start px-6 py-3 rounded-full border-2 border-white text-white font-semibold hover:bg-white hover:text-[#1e3a5f] transition-colors"
+            >
+              Explore GAPS
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- STTR -->
+        <div class="relative rounded-2xl overflow-hidden shadow-lg bg-text-dark text-white flex flex-col">
+          <div class="absolute inset-0 bg-gradient-to-br from-text-dark via-text-dark to-accent-teal/30"></div>
+          <div class="relative p-8 md:p-10 flex flex-col flex-1">
+            <p class="text-accent-teal font-semibold tracking-wide uppercase text-sm mb-3">Small Business Technology Transfer</p>
+            <h3 class="text-2xl md:text-3xl font-bold mb-4">STTR</h3>
+            <p class="text-gray-300 flex-1 mb-8">
+              Students join a federally funded research partnership, contributing research, design,
+              and planning work toward drone systems for the Air Force.
+            </p>
+            <a
+              href="/initiatives/citizenship-tech"
+              class="inline-flex items-center justify-center gap-2 self-start px-6 py-3 rounded-full border-2 border-white text-white font-semibold hover:bg-white hover:text-text-dark transition-colors"
+            >
+              Learn about STTR
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+              </svg>
+            </a>
           </div>
         </div>
 
